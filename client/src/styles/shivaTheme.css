@@ -1,0 +1,182 @@
+:root {
+  --bg-deep: #09061a;
+  --bg-nebula: #150e36;
+  --bg-card: rgba(24, 18, 60, 0.78);
+  --bg-card-hover: rgba(34, 25, 82, 0.9);
+  --border-glow: rgba(129, 140, 248, 0.28);
+  --saffron: #fbbf24;
+  --saffron-deep: #f59e0b;
+  --cyan: #38bdf8;
+  --violet: #a855f7;
+  --lotus: #ec4899;
+  --emerald: #34d399;
+  --danger: #f87171;
+  --text-main: #f8fafc;
+  --text-muted: #a5b4fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at 18% 12%, #291866 0%, #120c30 45%, #070414 100%);
+  color: var(--text-main);
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .cartoon-font {
+  font-family: 'Fredoka', 'Space Grotesk', sans-serif;
+}
+
+.mono-font {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Cosmic twinkling starfield */
+.cosmic-bg {
+  position: relative;
+  min-height: 100vh;
+}
+
+.cosmic-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, rgba(253, 224, 71, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 32% 42%, rgba(125, 211, 252, 0.7), transparent),
+    radial-gradient(2px 2px at 68% 14%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 84% 38%, rgba(192, 132, 252, 0.75), transparent),
+    radial-gradient(2px 2px at 22% 76%, rgba(125, 211, 252, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 78% 82%, rgba(253, 224, 71, 0.75), transparent),
+    radial-gradient(2px 2px at 50% 62%, rgba(244, 114, 182, 0.55), transparent);
+  z-index: 0;
+}
+
+.glass-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  backdrop-filter: blur(14px);
+  border-radius: 22px;
+  box-shadow: 0 18px 42px rgba(4, 2, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.btn-cosmic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: #0b071c;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.32);
+}
+
+.btn-cosmic:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.48);
+  filter: brightness(1.06);
+}
+
+.btn-cosmic:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-cosmic:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  background: rgba(30, 27, 75, 0.85);
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--cyan);
+  background: rgba(49, 46, 129, 0.9);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.shiva-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.orbit-ring {
+  animation: orbitSpin 18s linear infinite;
+}
+
+.orbit-ring-reverse {
+  animation: orbitSpinReverse 14s linear infinite;
+}
