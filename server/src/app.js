@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -69,6 +72,22 @@ export async function createApp({ dbPath = config.dbPath, enableRateLimit = true
   app.use('/api/puzzles', createPuzzleRouter());
   app.use('/api', createMatchRouter(db));
   app.use('/api/rooms', createRoomRouter(roomManager));
+
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const clientDistDir = path.resolve(__dirname, '../../client/dist');
+  const clientIndexHtml = path.join(clientDistDir, 'index.html');
+
+  if (config.nodeEnv === 'production' && fs.existsSync(clientIndexHtml)) {
+    app.use(express.static(clientDistDir));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api')) return next();
+      return res.sendFile(clientIndexHtml);
+    });
+  } else {
+    app.get('/', (_req, res) => {
+      res.redirect(config.clientOrigin);
+    });
+  }
 
   app.use((err, _req, res, _next) => {
     console.error('[Server Error]', err);
